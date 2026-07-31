@@ -1,0 +1,698 @@
+/* ─── Mobile-First Premium Wedding Design System ─── */
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #FDF9F6;
+    --card-bg: #FFFFFF;
+    --primary-gold: #D4AF37;
+    --primary-gradient: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+    --accent-pink: #F8E6E9;
+    --soft-blush: #FAF0F2;
+    --warm-dark: #2A211D;
+    --text-muted: #756761;
+    --border-color: #EFE4DC;
+    --border-gold: rgba(212, 175, 55, 0.4);
+    
+    --shadow-card: 0 8px 24px rgba(42, 33, 29, 0.06);
+    --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.18);
+    
+    --font-script: 'Alex Brush', cursive;
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, blinkmacsystemfont, sans-serif;
+    
+    --radius-sm: 14px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 40px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--warm-dark);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 30px;
+}
+
+/* ─── Background Ambient Glows ─── */
+.bg-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.glow-sphere {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+}
+
+.sphere-1 {
+    width: 300px;
+    height: 300px;
+    background: #F8DDE3;
+    top: -50px;
+    right: -50px;
+}
+
+.sphere-2 {
+    width: 320px;
+    height: 320px;
+    background: #F7E7CD;
+    bottom: -80px;
+    left: -80px;
+}
+
+/* ─── Mobile Sticky Top Bar ─── */
+.app-header {
+    background: rgba(253, 249, 246, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    text-decoration: none;
+    color: var(--warm-dark);
+}
+
+.brand-logo .names {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.brand-logo .ampersand {
+    font-family: var(--font-script);
+    color: var(--primary-gold);
+    font-size: 1.9rem;
+    margin: 0 2px;
+    vertical-align: middle;
+}
+
+.nav-links {
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-btn.active {
+    color: var(--warm-dark);
+    background: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+/* ─── Mobile Layout Container ─── */
+.main-content {
+    flex: 1;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* ─── Hero Welcome Section ─── */
+.hero-card {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.couple-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-gold);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--warm-dark);
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--warm-dark);
+    margin-bottom: 8px;
+}
+
+.heart-pulse {
+    display: inline-block;
+    animation: heartPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 0 10px;
+}
+
+/* ─── Mobile Touch Upload Card ─── */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+}
+
+.photo-select-zone {
+    text-align: center;
+    padding: 26px 14px;
+    border: 2px dashed var(--border-gold);
+    border-radius: var(--radius-md);
+    background-color: var(--soft-blush);
+    margin-bottom: 20px;
+}
+
+.select-hint {
+    font-size: 0.92rem;
+    color: var(--warm-dark);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+/* Big Mobile Touch Target Action Buttons */
+.photo-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 15px 22px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s active, background 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    width: 100%;
+    touch-action: manipulation;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    color: var(--warm-dark);
+    border: 1.5px solid var(--border-color);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #2A211D 0%, #443630 100%);
+    color: #FFFFFF;
+    margin-top: 10px;
+    padding: 17px;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 22px rgba(42, 33, 29, 0.25);
+}
+
+.btn-submit:disabled {
+    opacity: 0.45;
+    transform: none;
+}
+
+.file-input-hidden { display: none; }
+
+/* ─── Camera Preview Box ─── */
+.preview-wrapper {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.preview-card {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 3px solid #FFFFFF;
+    background: #000;
+}
+
+.preview-card img {
+    max-height: 380px;
+    width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.btn-remove-preview {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #FFF;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.preview-status {
+    font-size: 0.88rem;
+    color: #2E7D32;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* ─── Touch Form Controls ─── */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--warm-dark);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-color);
+    font-family: var(--font-body);
+    font-size: 1rem; /* 16px prevents iOS zoom on focus */
+    background-color: #FAF8F5;
+    color: var(--warm-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+/* ─── Progress Bar ─── */
+.progress-wrap {
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.progress-track {
+    background: var(--border-color);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-gradient);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.progress-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* ─── Success Screen ─── */
+.success-card {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.success-icon-wrap {
+    font-size: 4rem;
+    color: var(--primary-gold);
+    margin-bottom: 14px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-card h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.success-card p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 0.98rem;
+}
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ─── Spinner ─── */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #FFFFFF;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ─── Mobile Feed Gallery (Instagram Style) ─── */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.gallery-title {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.gallery-subtitle {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(46, 125, 50, 0.08);
+    color: #2E7D32;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(46, 125, 50, 0.2);
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2E7D32;
+    border-radius: 50%;
+    animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(46, 125, 50, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+}
+
+/* Mobile Single Column / 2 Column Responsive Feed */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 440px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+.memory-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1/1; /* Instagram Square Photo format */
+    overflow: hidden;
+    background-color: #F4EBE3;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.guest-name {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--warm-dark);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.guest-name i {
+    color: var(--primary-gold);
+    font-size: 0.9rem;
+}
+
+.guest-wish {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    flex: 1;
+    word-break: break-word;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: #9A8A83;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+/* ─── Mobile Bottom-Sheet Lightbox ─── */
+.lightbox-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end; /* Slides up from bottom on mobile */
+    justify-content: center;
+}
+
+.lightbox-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.lightbox-content {
+    position: relative;
+    z-index: 1001;
+    background: #FFFFFF;
+    border-radius: 24px 24px 0 0;
+    max-width: 520px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-sheet);
+    animation: slideUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.btn-close-lightbox {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1002;
+    background: rgba(0,0,0,0.6);
+    color: #FFF;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image-container {
+    width: 100%;
+    max-height: 55vh;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image-container img {
+    max-width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+}
+
+.lightbox-details {
+    padding: 20px 22px 30px;
+}
+
+.lightbox-author {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--warm-dark);
+    font-weight: 700;
+}
+
+.lightbox-comment {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.lightbox-time {
+    font-size: 0.8rem;
+    color: #9A8A83;
+}
+
+/* ─── Helpers & Footer ─── */
+.hidden { display: none !important; }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-gallery {
+    text-align: center;
+    padding: 50px 20px;
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--border-gold);
+}
+
+.empty-icon {
+    font-size: 3.5rem;
+    color: var(--primary-gold);
+    margin-bottom: 12px;
+}
+
+.app-footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(253, 249, 246, 0.8);
+}
+
+.sub-footer {
+    font-size: 0.76rem;
+    color: #A3938C;
+    margin-top: 2px;
+}

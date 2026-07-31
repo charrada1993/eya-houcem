@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Live Memory Gallery — Eya & Houcem{% endblock %}
+
+{% block content %}
+<div class="gallery-container">
+    <div class="gallery-header fade-in">
+        <h1 class="gallery-title">Live Wedding Gallery <span class="sparkle">✨</span></h1>
+        <p class="gallery-subtitle">Photos and wishes from Eya & Houcem's guests — updating live!</p>
+        <div class="live-indicator">
+            <span class="pulse-dot"></span> Live Stream Active
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-gallery hidden" id="empty-gallery">
+        <div class="empty-icon"><i class="fa-solid fa-camera-retro"></i></div>
+        <h3>No Memories Shared Yet</h3>
+        <p>Be the first guest to post a photo and wish for the couple!</p>
+        <a href="/" class="btn btn-primary" style="margin-top: 16px;">
+            <i class="fa-solid fa-camera"></i> Take / Upload a Photo
+        </a>
+    </div>
+
+    <!-- Live Masonry Grid -->
+    <div class="gallery-grid" id="gallery-grid"></div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-modal hidden" id="lightbox-modal">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+        <button class="btn-close-lightbox" id="btn-close-lightbox" title="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="lightbox-image-container">
+            <img id="lightbox-img" src="" alt="Full size wedding memory">
+        </div>
+        <div class="lightbox-details">
+            <div class="lightbox-author">
+                <i class="fa-solid fa-user-heart"></i> <strong id="lightbox-name"></strong>
+            </div>
+            <p class="lightbox-comment" id="lightbox-comment"></p>
+            <div class="lightbox-time" id="lightbox-time"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Firebase App (Compat) & Realtime DB JS SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}
