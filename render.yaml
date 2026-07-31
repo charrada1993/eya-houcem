@@ -2,6 +2,7 @@ services:
   - type: web
     name: eya-houcem-wedding
     env: python
+    runtime: python311
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     envVars:
@@ -14,8 +15,6 @@ services:
       - key: FIREBASE_DATABASE_URL
         sync: false
       - key: FIREBASE_PROJECT_ID
-        sync: false
-      - key: FIREBASE_STORAGE_BUCKET
         sync: false
       - key: FIREBASE_MESSAGING_SENDER_ID
         sync: false
