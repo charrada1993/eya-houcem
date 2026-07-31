@@ -27,6 +27,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }[m]));
     }
 
+    function getInitial(name) {
+        return (name || '?').trim().charAt(0).toUpperCase();
+    }
+
     function getPhotoSrc(item) {
         return item.photoUrl || item.photo || item.image || '';
     }
@@ -41,11 +45,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <img src="${photoSrc}" alt="Memory by ${escapeHtml(item.name || 'Guest')}" loading="lazy">
             </div>
             <div class="card-body">
-                <div class="guest-name"><i class="fa-solid fa-heart"></i> ${escapeHtml(item.name || 'Guest')}</div>
-                <div class="guest-wish">"${escapeHtml(item.comment || '')}"</div>
-                <div class="card-footer">
-                    <span><i class="fa-regular fa-clock"></i> ${timeAgo(item.timestamp)}</span>
+                <div class="guest-name">
+                    <span class="name-heart">♥</span> ${escapeHtml(item.name || 'Guest')}
                 </div>
+                <div class="guest-wish">${escapeHtml(item.comment || '')}</div>
+                <div class="card-time">${timeAgo(item.timestamp)}</div>
             </div>
         `;
         card.addEventListener('click', () => openLightbox(item));
@@ -54,10 +58,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // ─── Lightbox ───────────────────────────────────────────────────────────
     function openLightbox(item) {
-        lightboxImg.src               = getPhotoSrc(item);
+        const photoSrc = getPhotoSrc(item);
+        lightboxImg.src               = photoSrc;
         lightboxName.textContent      = item.name || 'Guest';
         lightboxComment.textContent   = item.comment ? `"${item.comment}"` : '';
         lightboxTime.textContent      = timeAgo(item.timestamp);
+        const avatar = document.getElementById('lightbox-avatar');
+        if (avatar) avatar.textContent = getInitial(item.name);
         lightboxModal.classList.remove('hidden');
     }
 

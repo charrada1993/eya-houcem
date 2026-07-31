@@ -1,99 +1,99 @@
 {% extends "base.html" %}
 
-{% block title %}Share Your Memory — Eya & Houcem{% endblock %}
+{% block title %}Share a Memory — Eya & Houcem{% endblock %}
 
 {% block content %}
-<div class="upload-container">
-    <div class="hero-card fade-in">
-        <div class="couple-badge">
-            <span class="ring-icon">💍</span>
-            <span class="wedding-date">Our Special Day</span>
-        </div>
-        <h1 class="hero-title">Share Your Memory With Us <span class="heart-pulse">💛</span></h1>
-        <p class="hero-subtitle">Capture a moment or upload a favorite photo to add to our live wedding album!</p>
+
+<!-- Hero -->
+<div class="hero-card fade-in">
+    <div class="floating-badge">
+        <i class="fa-solid fa-ring"></i> Wedding Day
     </div>
+    <span class="hero-script">Share a Memory</span>
+    <h1 class="hero-title">With Eya &amp; Houcem <span class="heart-beat">💗</span></h1>
+    <p class="hero-sub">Take or upload a photo and leave a wish for the newlyweds!</p>
+</div>
 
-    <!-- Upload Form Card -->
-    <div class="card upload-card fade-in delay-1">
-        <form id="memory-form" autocomplete="off">
-            <!-- Hidden file inputs -->
-            <input type="file" id="camera-input" accept="image/*" capture="environment" class="file-input-hidden">
-            <input type="file" id="gallery-input" accept="image/*" class="file-input-hidden">
+<!-- Upload Form Card -->
+<div class="card fade-in">
+    <form id="memory-form" autocomplete="off">
+        <!-- Hidden file inputs -->
+        <input type="file" id="camera-input"  accept="image/*" capture="environment" class="file-input-hidden">
+        <input type="file" id="gallery-input" accept="image/*" class="file-input-hidden">
 
-            <!-- Photo Selection Buttons -->
-            <div class="photo-select-zone" id="select-zone">
-                <p class="select-hint">📸 Choose how to add your photo</p>
-                <div class="photo-btn-group">
-                    <button type="button" class="btn btn-primary btn-lg" id="btn-take-photo">
-                        <i class="fa-solid fa-camera"></i> Take a Photo
-                    </button>
-                    <button type="button" class="btn btn-secondary btn-lg" id="btn-choose-gallery">
-                        <i class="fa-solid fa-image"></i> Choose from Gallery
-                    </button>
-                </div>
-            </div>
-
-            <!-- Image Preview Box -->
-            <div class="preview-wrapper hidden" id="preview-wrapper">
-                <div class="preview-card">
-                    <img id="image-preview" src="" alt="Selected photo preview">
-                    <button type="button" class="btn-remove-preview" id="btn-remove-photo" title="Remove photo">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                <p class="preview-status"><i class="fa-solid fa-check-circle"></i> Photo ready &amp; compressed</p>
-            </div>
-
-            <!-- Guest Details -->
-            <div class="form-group">
-                <label for="guest-name"><i class="fa-solid fa-user"></i> Your Name *</label>
-                <input type="text" id="guest-name" class="form-control" placeholder="e.g. Sarah & Michael" required maxlength="60">
-            </div>
-
-            <div class="form-group">
-                <label for="guest-comment"><i class="fa-solid fa-heart"></i> Wish for Eya & Houcem *</label>
-                <textarea id="guest-comment" class="form-control" rows="3" placeholder="Leave a wish for the newlyweds..." required maxlength="300"></textarea>
-            </div>
-
-            <!-- Upload Progress Bar -->
-            <div class="progress-wrap hidden" id="progress-wrap">
-                <div class="progress-track">
-                    <div class="progress-fill" id="upload-progress-bar"></div>
-                </div>
-                <p class="progress-label">Uploading your memory... 💌</p>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" class="btn btn-submit btn-block" id="btn-submit-memory" disabled>
-                <span class="btn-text">Send Memory 💌</span>
-                <div class="spinner hidden" id="upload-spinner"></div>
-            </button>
-        </form>
-
-        <!-- Success Card -->
-        <div class="success-card hidden" id="success-card">
-            <div class="success-icon-wrap">
-                <i class="fa-solid fa-heart-circle-check"></i>
-            </div>
-            <h2>Thank You! 💕</h2>
-            <p>Your memory has been added to the live gallery for Eya & Houcem!</p>
-            <div class="success-actions">
-                <button class="btn btn-primary" id="btn-submit-another">
-                    <i class="fa-solid fa-plus"></i> Share Another Memory
+        <!-- Photo Selection Zone -->
+        <div class="photo-select-zone" id="select-zone">
+            <span class="drop-icon">📷</span>
+            <p class="select-hint">Choose how to add your photo</p>
+            <div class="photo-btn-group">
+                <button type="button" class="btn btn-primary" id="btn-take-photo">
+                    <i class="fa-solid fa-camera"></i> Take a Photo
                 </button>
-                <a href="/gallery" class="btn btn-secondary">
-                    <i class="fa-solid fa-images"></i> View Live Gallery
-                </a>
+                <button type="button" class="btn btn-secondary" id="btn-choose-gallery">
+                    <i class="fa-solid fa-image"></i> Choose from Gallery
+                </button>
             </div>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="preview-wrapper hidden" id="preview-wrapper">
+            <div class="preview-card">
+                <img id="image-preview" src="" alt="Selected photo preview">
+                <button type="button" class="btn-remove-preview" id="btn-remove-photo" title="Remove photo">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="preview-status"><i class="fa-solid fa-circle-check"></i> Photo ready!</p>
+        </div>
+
+        <!-- Guest Info -->
+        <p class="form-section-label">✦ Your Details</p>
+
+        <div class="form-group">
+            <label for="guest-name">Your Name</label>
+            <input type="text" id="guest-name" class="form-control" placeholder="e.g. Sarah & Michael" required maxlength="60">
+        </div>
+
+        <div class="form-group">
+            <label for="guest-comment">A Wish for Eya &amp; Houcem</label>
+            <textarea id="guest-comment" class="form-control" rows="3" placeholder="Write your heartfelt wish here..." required maxlength="300"></textarea>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap hidden" id="progress-wrap">
+            <div class="progress-track">
+                <div class="progress-fill" id="upload-progress-bar"></div>
+            </div>
+            <p class="progress-label">Sending your memory... 💌</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-submit" id="btn-submit-memory" disabled>
+            <span class="btn-text">Send Memory 💌</span>
+            <div class="spinner hidden" id="upload-spinner"></div>
+        </button>
+    </form>
+
+    <!-- Success Screen -->
+    <div class="success-card hidden" id="success-card">
+        <div class="success-icon-wrap">💝</div>
+        <h2>Memory Shared!</h2>
+        <p>Your photo and wish are now live in the wedding gallery for Eya &amp; Houcem. Thank you! 🥂</p>
+        <div class="success-actions">
+            <button class="btn btn-primary" id="btn-submit-another">
+                <i class="fa-solid fa-plus"></i> Share Another
+            </button>
+            <a href="/gallery" class="btn btn-secondary">
+                <i class="fa-solid fa-images"></i> View Gallery
+            </a>
         </div>
     </div>
 </div>
+
 {% endblock %}
 
 {% block scripts %}
-<!-- Firebase SDKs for direct browser Realtime DB upload -->
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
-
 <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
 {% endblock %}
